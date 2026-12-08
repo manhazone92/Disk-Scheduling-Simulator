@@ -1,0 +1,24 @@
+g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude tests/test_algorithms.cpp src/algorithms.cpp -o test_runner
+./test_runner
+[PASS] 1. Sample workload
+[PASS] 2. Head at zero
+[PASS] 3. Head at maximum
+[PASS] 4. Single request
+[PASS] 5. Ascending requests
+[PASS] 6. Descending requests
+[PASS] 7. Request at initial head
+[PASS] 8. Larger disk
+[PASS] 9. Requests on both sides, left direction
+[PASS] 10. Requests on right side only
+[PASS] 11. Valid input check
+[PASS] 12. Invalid head check
+[PASS] 13. Invalid request check
+[PASS] 14. Dynamic FCFS arrivals and waiting time
+[PASS] 15. Dynamic SSTF chooses nearest available request
+[PASS] 16. Dynamic scheduler waits for future arrivals
+[PASS] 17. Dynamic input validation
+[PASS] 18. All six dynamic policies serve every request
+[PASS] 19. Dynamic movement totals for all six policies
+[PASS] 20. Dynamic movement totals with initial left direction
+
+Failures: 0

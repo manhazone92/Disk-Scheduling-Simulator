@@ -1,0 +1,7 @@
+TRIPLE TROUBLE - TEST CASES
+
+Automated tests:
+Run `make test`. The test program checks 10 algorithm workloads plus
+valid-input, invalid-head, and invalid-request validation checks.
+
+The automated test cases are in tests/test_algorithms.cpp.
