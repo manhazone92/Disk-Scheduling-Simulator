@@ -64,3 +64,104 @@ DiskResult sstf(const DiskInput& input) {
     finishResult(result, input);
     return result;
 }
+DiskResult scan(const DiskInput& input, bool moveRight) {
+    DiskResult result;
+    int current = input.headPosition;
+    std::vector<int> left, right;
+
+    for (int request : input.requests) {
+        if (request < current) left.push_back(request);
+        else right.push_back(request);
+    }
+    std::sort(left.begin(), left.end());
+    std::sort(right.begin(), right.end());
+
+    if (moveRight) {
+        for (int request : right) {
+            result.totalMovement += std::abs(request - current);
+            result.serviceOrder.push_back(request);
+            current = request;
+        }
+        result.totalMovement += (input.diskSize - 1) - current;
+        current = input.diskSize - 1;
+        for (int i = static_cast<int>(left.size()) - 1; i >= 0; --i) {
+                int request = left[static_cast<std::size_t>(i)];
+                result.totalMovement += std::abs(request - current);
+                result.serviceOrder.push_back(request);
+                current = request;
+        }
+    } else {
+        for (int i = static_cast<int>(left.size()) - 1; i >= 0; --i) {
+            int request = left[static_cast<std::size_t>(i)];
+            result.totalMovement += std::abs(request - current);
+            result.serviceOrder.push_back(request);
+            current = request;
+        }
+        result.totalMovement += current;
+        current = 0;
+        for (int request : right) {
+                result.totalMovement += std::abs(request - current);
+                result.serviceOrder.push_back(request);
+                current = request;
+        }
+    }
+
+    finishResult(result, input);
+    return result;
+}
+
+DiskResult cscan(const DiskInput& input, bool moveRight) {
+    DiskResult result;
+    int current = input.headPosition;
+    std::vector<int> left, right;
+
+    for (int request : input.requests) {
+        if (request < current) left.push_back(request);
+        else right.push_back(request);
+    }
+    std::sort(left.begin(), left.end());
+    std::sort(right.begin(), right.end());
+
+    if (moveRight) {
+        for (int request : right) {
+            result.totalMovement += std::abs(request - current);
+            result.serviceOrder.push_back(request);
+            current = request;
+        }
+        // Documented rule: go to the last cylinder and wrap to zero only
+        // when requests remain on the opposite side. Count the wrap distance.
+        if (!left.empty()) {
+            result.totalMovement += (input.diskSize - 1) - current;
+            current = input.diskSize - 1;
+            result.totalMovement += current;
+            current = 0;
+            for (int request : left) {
+                result.totalMovement += std::abs(request - current);
+                result.serviceOrder.push_back(request);
+                current = request;
+            }
+        }
+    } else {
+        for (int i = static_cast<int>(left.size()) - 1; i >= 0; --i) {
+            int request = left[static_cast<std::size_t>(i)];
+            result.totalMovement += std::abs(request - current);
+            result.serviceOrder.push_back(request);
+            current = request;
+        }
+        if (!right.empty()) {
+            result.totalMovement += current;
+            current = 0;
+            result.totalMovement += input.diskSize - 1;
+            current = input.diskSize - 1;
+            for (int i = static_cast<int>(right.size()) - 1; i >= 0; --i) {
+                int request = right[static_cast<std::size_t>(i)];
+                result.totalMovement += std::abs(request - current);
+                result.serviceOrder.push_back(request);
+                current = request;
+            }
+        }
+    }
+
+    finishResult(result, input);
+    return result;
+}
